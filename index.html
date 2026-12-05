@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StandupLink: Async standups on one shared board</title>
+<meta name="description" content="Create a standup board, share one link, and let your team post Yesterday, Today and Blockers whenever it suits them.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">📋</div>
+  <h1>StandupLink</h1>
+  <p class="tagline">One board, one link, zero meeting invites.<br>Your team posts its standup whenever the day starts, wherever they are.</p>
+</header>
+
+<main>
+  <!-- ============ CREATE VIEW ============ -->
+  <section id="createView" class="card" hidden>
+    <h2>Start a standup board</h2>
+    <form id="createForm">
+      <label>
+        Board title
+        <input id="fTitle" type="text" maxlength="80" placeholder="e.g. Platform Team Daily" required>
+      </label>
+      <label>
+        Your name
+        <input id="fCreator" type="text" maxlength="40" placeholder="e.g. Priya" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-big">Create board &amp; get my share link</button>
+      <p class="hint">How it works: you get one link for the whole team. Anyone with the link can post a standup entry (Yesterday, Today, Blockers) and the board keeps them in order, newest first. No accounts, no setup.</p>
+      <p id="createError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ============ BOARD VIEW ============ -->
+  <section id="boardView" class="card" hidden>
+    <h2 id="boardTitle"></h2>
+    <p class="owner-line">Standup board by <span id="boardCreator"></span></p>
+
+    <div class="share-box">
+      <label for="shareLink">Share this link with your team:</label>
+      <div class="share-row">
+        <input id="shareLink" type="text" readonly>
+        <button type="button" id="copyBtn" class="btn btn-ghost">Copy</button>
+      </div>
+      <p class="hint" id="creatorHint" hidden>✨ You created this board. Post your own standup below, and send the link to everyone who should check in.</p>
+      <p class="hint" id="visitorHint" hidden>Post your standup below. You can delete entries you posted from this browser if you make a mistake.</p>
+    </div>
+
+    <form id="postForm" class="post-form">
+      <h3>Post your standup</h3>
+      <label>Your name
+        <input id="pName" type="text" maxlength="40" placeholder="e.g. Jordan" required>
+      </label>
+      <label>Yesterday
+        <textarea id="pYesterday" maxlength="300" rows="2" placeholder="What did you get done yesterday?" required></textarea>
+      </label>
+      <label>Today
+        <textarea id="pToday" maxlength="300" rows="2" placeholder="What are you working on today?" required></textarea>
+      </label>
+      <label>Blockers <span class="optional">(optional)</span>
+        <textarea id="pBlockers" maxlength="300" rows="2" placeholder="Anything in your way? Leave empty if not."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">Post standup</button>
+      <p id="postError" class="error" role="alert"></p>
+    </form>
+
+    <h3 class="entries-heading">Latest standups</h3>
+    <ul id="entriesList" class="entries"></ul>
+    <p id="emptyNote" class="hint" hidden>No standups yet. Be the first to check in.</p>
+    <p id="boardError" class="error" role="alert"></p>
+  </section>
+
+  <section id="notFoundView" class="card" hidden>
+    <h2>We could not find that board</h2>
+    <p>The link may be incomplete or the board may have been removed.</p>
+    <p><a href="/">Create a new standup board →</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for Netlify Unwrapped · Powered by Netlify Functions + Netlify Blobs</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

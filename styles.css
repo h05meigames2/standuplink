@@ -1,0 +1,143 @@
+:root {
+  --paper: #f4f6fb;
+  --card: #ffffff;
+  --navy: #1e3a5f;
+  --navy-dark: #12263f;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --amber: #d97706;
+  --ink: #1f2733;
+  --muted: #66738a;
+  --line: #d7deeb;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, #e2ebfd 0, transparent 45%),
+    radial-gradient(circle at 85% 10%, #fdeeda 0, transparent 40%),
+    var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+}
+
+.site-header { text-align: center; max-width: 620px; margin-bottom: 20px; }
+.logo { font-size: 52px; line-height: 1; }
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  margin: 6px 0 8px;
+  color: var(--navy-dark);
+  letter-spacing: 0.5px;
+}
+.tagline { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+
+main { width: 100%; max-width: 620px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(20, 40, 80, 0.10);
+  padding: 24px 22px 28px;
+}
+
+h2 { font-family: Georgia, serif; color: var(--navy-dark); margin: 0 0 14px; font-size: 26px; }
+h3 { font-family: Georgia, serif; color: var(--navy-dark); margin: 0 0 10px; }
+
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+label .optional { font-weight: 400; color: var(--muted); }
+
+input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: #fbfcff;
+  color: var(--ink);
+  resize: vertical;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  padding: 9px 16px;
+  cursor: pointer;
+  background: none;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-big { width: 100%; padding: 13px; font-size: 16px; margin-top: 4px; }
+.btn-ghost { border-color: var(--line); color: var(--navy); background: #fbfcff; }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-small { padding: 6px 12px; font-size: 14px; }
+.btn:disabled { opacity: 0.55; cursor: wait; }
+
+.hint { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.error { color: #b91c1c; font-weight: 600; min-height: 1em; margin: 8px 0 0; font-size: 14px; }
+
+.owner-line { color: var(--muted); margin: -6px 0 16px; }
+
+.share-box {
+  background: #eef3fe;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+.share-box label { margin-bottom: 6px; }
+.share-row { display: flex; gap: 8px; }
+.share-row input { flex: 1; margin-top: 0; font-size: 14px; }
+
+.post-form { border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 20px; }
+
+.entries-heading { margin-top: 4px; }
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.entry {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 14px;
+  background: #fbfcff;
+}
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.entry-name { font-weight: 700; font-size: 16px; word-wrap: break-word; }
+.entry-date {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  white-space: nowrap;
+}
+.field { margin-top: 6px; }
+.field-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--amber); }
+.field-text { font-size: 14.5px; line-height: 1.45; word-wrap: break-word; white-space: pre-wrap; }
+.entry-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+footer { margin-top: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+
+a { color: var(--accent-dark); }
+
+@media (max-width: 420px) {
+  h1 { font-size: 34px; }
+  .card { padding: 18px 14px 22px; }
+}

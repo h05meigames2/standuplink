@@ -1,0 +1,10 @@
+{
+  "name": "standuplink",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "StandupLink, async standup boards your team opens from one link (Netlify Unwrapped, Work tools theme)",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
